@@ -260,7 +260,7 @@ def programme_messen(sekunden=2.5):
     gruppen = {}
     for prozess, alt in vorher.items():
         try:
-            name = os.path.splitext(prozess.name())[0]
+            name = os.path.splitext(prozess.name())[0] or f"Prozess {prozess.pid}"     # у «Secure System» имени нет
             zeit = sum(prozess.cpu_times()[:2]) - alt
         except psutil.Error:
             continue
