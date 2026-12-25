@@ -33,7 +33,10 @@ def umweg():
 def programme():
     """видны программы и нагрузка на процессор"""
     liste, gesamt = windows.programme_messen()
-    return 0 <= gesamt <= 100 and all(programm.name and programm.prozent >= 0 for programm in liste)
+    seltsam = [(p.name, p.prozent, p.prozesse[0].pid) for p in liste if not p.name or p.prozent < 0]
+    if seltsam:
+        print(f"             странные программы: {seltsam}")
+    return 0 <= gesamt <= 100 and not seltsam
 
 
 def druckdienst():
