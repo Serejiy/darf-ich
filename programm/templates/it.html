@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT-Ansicht: Darf ich?</title>
+  <link rel="icon" href="/static/symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/qr-zeigen.js" defer></script>
+  <script src="/static/gemeinsam.js" defer></script>
+  <script src="/static/it.js" defer></script>
+</head>
+<body class="it" data-worte='{{ worte|tojson }}'>
+
+  <header class="kopf">
+    <img src="/static/symbol.svg" alt="" width="40" height="40">
+    <div class="kopf-name">
+      <h1>IT-Ansicht</h1>
+      <p id="anzahl" role="status"></p>
+    </div>
+    <nav>
+      <button type="button" class="verweis" id="knopf-telefon">Telefon verbinden</button>
+      {% if vorfuehrung %}<button type="button" class="verweis" id="knopf-vorfuehrung">Vorführung öffnen</button>{% endif %}
+      <a class="verweis" href="/">Zurück zum Bot</a>
+    </nav>
+  </header>
+
+  <main id="tickets" class="tickets"></main>
+
+  <dialog id="telefon" aria-labelledby="titel-telefon">
+    <h2 id="titel-telefon" tabindex="-1" autofocus>Telefon verbinden</h2>
+    <div id="telefon-da" hidden>
+      <p>Neue Tickets gehen verschlüsselt auf das verbundene Telefon, seit <span id="telefon-seit"></span>.</p>
+      <div class="wege">
+        <button type="button" class="knopf" id="telefon-probe">Probe schicken</button>
+        <button type="button" class="knopf" id="telefon-trennen">Verbindung trennen</button>
+      </div>
+    </div>
+    <ol id="telefon-neu" class="schritte" hidden>
+      <li>
+        <p>Scanne das mit der Kamera des iPhones. Es öffnet die Seite <span id="telefon-app"></span>.</p>
+        <div id="telefon-qr"></div>
+      </li>
+      <li><p>Folge dort den Schritten, bis die App „Tickets“ auf dem Home-Bildschirm liegt. Öffne sie und tippe auf „Ja, du darfst“.</p></li>
+      <li>
+        <label for="telefon-code">Schick dir den Code aus der App auf diesen Computer, zum Beispiel per Mail, und füge ihn hier ein:</label>
+        <div id="telefon-feld"></div>
+        <button type="button" class="knopf" id="telefon-verbinden">Verbinden</button>
+      </li>
+    </ol>
+    <p id="telefon-meldung" class="hinweis" role="status"></p>
+    <form method="dialog"><button class="knopf">Schließen</button></form>
+  </dialog>
+
+</body>
+</html>

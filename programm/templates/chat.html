@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{ sprache }}" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darf ich?</title>
+  <link rel="icon" href="/static/symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/qr-zeigen.js" defer></script>
+  <script src="/static/gemeinsam.js" defer></script>
+  <script src="/static/chat.js" defer></script>
+</head>
+<body class="chat" data-worte='{{ worte|tojson }}'>
+
+  <svg hidden>
+    <symbol id="bild-webseite" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.500 9h17M3.500 15h17"/></symbol>
+    <symbol id="bild-langsam" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7.500 3v3.500c0 2.500 4.500 4 4.500 5.500s-4.500 3-4.500 5.500V21M16.500 3v3.500c0 2.500-4.500 4-4.500 5.500s4.500 3 4.500 5.500V21"/></symbol>
+    <symbol id="bild-drucker" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="bild-sonstiges" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4.500V16H4z"/><path d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></symbol>
+  </svg>
+
+  <header class="kopf">
+    <img src="/static/symbol.svg" alt="" width="40" height="40">
+    <div class="kopf-name">
+      <h1>Darf ich?</h1>
+      <p id="ki-stand" role="status">{{ worte.laedt }}</p>
+    </div>
+    <nav aria-label="{{ t('Weitere Seiten') }}">
+      <button type="button" class="verweis" id="knopf-neu">{{ t("Neu beginnen") }}</button>
+      <button type="button" class="verweis" id="knopf-regeln">{{ t("Regeln") }}</button>
+      <button type="button" class="verweis" id="knopf-daten">{{ t("Was ist gespeichert?") }}</button>
+      <a class="verweis" href="/it">{{ t("IT-Ansicht") }}</a>
+      <select id="sprache" aria-label="{{ t('Sprache') }}" autocomplete="off">
+        {% for kuerzel, name in sprachen.items() %}
+        <option value="{{ kuerzel }}" lang="{{ kuerzel }}"{% if kuerzel == sprache %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </nav>
+  </header>
+
+  <main class="blatt">
+    <ol id="verlauf" class="verlauf" role="log" aria-label="{{ t('Gespräch') }}"></ol>
+  </main>
+
+  <aside class="erlaubnisse" aria-labelledby="titel-erlaubnisse">
+    <h2 id="titel-erlaubnisse">{{ t("Deine Erlaubnisse") }}</h2>
+    <p id="keine-erlaubnisse">{{ t("Noch hast du mir nichts erlaubt.") }}</p>
+    <ol id="erlaubnisse"></ol>
+    <p class="klein">{{ t("Diese Liste siehst nur du. Sie verschwindet, wenn du das Fenster schließt.") }}</p>
+  </aside>
+
+  <section id="post" class="post" hidden></section>
+
+  <section id="pult" class="pult" aria-label="{{ t('Du bist dran') }}"></section>
+
+  <dialog id="regeln" aria-labelledby="titel-regeln">
+    <h2 id="titel-regeln" tabindex="-1" autofocus>{{ t("Meine Regeln") }}</h2>
+    <ol class="regeln">
+      <li>{{ t("Ich bin ein Programm, kein Mensch. Ganz oben steht, ob eine KI mitliest.") }}</li>
+      <li>{{ t("Ich starte nur, wenn du mich öffnest.") }}</li>
+      <li>{{ t("Vor jedem Blick und vor jeder Änderung frage ich: Darf ich? Nein ist immer in Ordnung.") }}</li>
+      <li>{{ t("Deine Dateien, E-Mails und Passwörter lese ich nicht. Deinen Bildschirm sehe ich nicht.") }}</li>
+      <li>{{ t("Ich mache nur, was auf meiner Liste steht. Alles andere macht ein Mensch.") }}</li>
+      {% if mit_ki %}
+      <li>{{ t("Die KI läuft auf diesem Computer, nicht in der Cloud. Sie liest unser Gespräch mit, aber keine Namen von Programmen, keine Zahlen und keine Einstellungen von deinem Computer.") }}</li>
+      <li>{{ t("Steht „KI“ vor einem Satz, hat ihn die KI geschrieben. Sie kann sich irren. Erlauben kannst nur du etwas.") }}</li>
+      {% else %}
+      <li>{{ t("Ich arbeite ohne KI und ohne Cloud.") }}</li>
+      {% endif %}
+      <li>{{ t("Dein Text geht nur an die IT, und nur wenn du ihn abschickst. Im Internet ist er verschlüsselt. Ohne Internet steht er als QR-Code auf deinem Bildschirm.") }}</li>
+      <li>{{ t("Gespeichert werden nur dein Ticket, deine Sprache und die Verbindung zum Telefon der IT. Das Ticket kannst du ansehen und löschen. Nach {tage} Tagen lösche ich es, spätestens beim nächsten Öffnen. Auf dem Telefon der IT gilt dieselbe Frist.", tage=tage) }}</li>
+      <li>{{ t("Ich führe keine Statistik darüber, wer wie oft Hilfe braucht.") }}</li>
+    </ol>
+    <form method="dialog"><button class="knopf">{{ t("Schließen") }}</button></form>
+  </dialog>
+
+  <dialog id="daten" aria-labelledby="titel-daten">
+    <h2 id="titel-daten" tabindex="-1" autofocus>{{ t("Was ist gespeichert?") }}</h2>
+    <p id="daten-text"></p>
+    <div id="daten-liste"></div>
+    <p class="klein">{{ t("Sonst nur deine Sprache: {sprache}. Kein Gesprächsverlauf, kein Name, keine Statistik.", sprache=sprachen[sprache]) }}
+      {% if telefon %}{{ t("Dazu die Verbindung zum Telefon der IT, damit Tickets dort ankommen.") }}{% endif %}</p>
+    <p class="klein ort">{{ t("Alles liegt in diesem Ordner: {ordner}. Wenn du mich nicht mehr brauchst, lösch ihn und das Symbol auf dem Desktop.", ordner=ordner) }}</p>
+    <form method="dialog"><button class="knopf">{{ t("Schließen") }}</button></form>
+  </dialog>
+
+</body>
+</html>
