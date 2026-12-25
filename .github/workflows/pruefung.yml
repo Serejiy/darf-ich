@@ -1,0 +1,24 @@
+# Bei jeder Änderung am Code nimmt GitHub einen frischen Windows-Computer und prüft dort den Bot.
+name: Prüfung
+
+on:
+  push:
+    paths: ["programm/**", "bauen/**", ".github/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Auf einem frischen Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Bibliotheken holen und Prüfsummen vergleichen
+        run: python bauen\bibliothek_holen.py
+      - name: 100 Angriffe auf den Bot
+        run: python programm\tests\test_sicherheit.py
+      - name: Echte Windows-Funktionen und der Weg zu Apple
+        run: python programm\tests\test_windows.py
