@@ -5,7 +5,8 @@
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-10263b">
   <img alt="Die KI läuft lokal mit Ollama" src="https://img.shields.io/badge/KI-lokal_mit_Ollama-10263b">
   <img alt="Vier Sprachen" src="https://img.shields.io/badge/Sprachen-DE_EN_UK_RU-10263b">
-  <img alt="100 von 100 Angriffen abgewehrt" src="https://img.shields.io/badge/Angriffe-100_von_100_abgewehrt-ffcc33">
+  <a href="https://github.com/Serejiy/darf-ich/actions/workflows/pruefung.yml"><img alt="100 von 100 Angriffen abgewehrt" src="https://img.shields.io/badge/Angriffe-100_von_100_abgewehrt-ffcc33"></a>
+  <a href="https://github.com/Serejiy/darf-ich/actions/workflows/pruefung.yml"><img alt="Ergebnis der letzten Prüfung auf Windows" src="https://img.shields.io/github/actions/workflow/status/Serejiy/darf-ich/pruefung.yml?branch=main&label=Pr%C3%BCfung"></a>
 </p>
 
 Du schreibst, was am Computer nicht geht, auch ungenau oder genervt. „Darf ich?“ versteht, worum es geht, und fragt vor jedem Schritt um Erlaubnis. Was er nicht lösen kann oder darf, bekommt ein Mensch in der IT als fertiges Ticket aufs Telefon.
@@ -126,14 +127,17 @@ flowchart TD
 | `programm/einrichten.py`, `anfang.py` | die Einrichtung und das kleine Fenster am Anfang |
 | `programm/static/`, `templates/` | die Seiten, die man sieht |
 | `programm/vorfuehrung/` | das Pult für die Vorführung, vom Bot getrennt |
-| `programm/tests/` | die Angriffe auf den Bot und die Prüfung der KI |
+| `programm/tests/` | die Angriffe auf den Bot, die Aufgaben für die KI und die Prüfung der echten Windows-Funktionen |
 | `bauen/` | holt die Bibliotheken und macht aus `programm` die Datei `Darf-ich.exe` |
+| `.github/workflows/` | startet die Prüfung nach jeder Änderung |
 
 </details>
 
 ## Sicherheit
 
 100 automatische Angriffe versuchen, den Bot ohne Erlaubnis handeln zu lassen, Tickets unterwegs zu lesen oder ein fremdes Telefon unterzuschieben. Er wehrt alle 100 ab. Zur Gegenprobe wurde der Code 96-mal absichtlich kaputt gemacht, und jedes Mal hat mindestens ein Angriff das bemerkt.
+
+Nach jeder Änderung am Code startet GitHub die Angriffe von selbst auf einem frischen Windows. [Hier steht das letzte Ergebnis](https://github.com/Serejiy/darf-ich/actions/workflows/pruefung.yml).
 
 Was geprüft wurde, was dabei herauskam und was noch fehlt, steht in [SICHERHEIT.md](SICHERHEIT.md).
 

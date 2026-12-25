@@ -57,13 +57,14 @@ Stand: 25.12.2026. Das ist eine eigene Prüfung des Projekts, kein Gutachten ein
 
 ## Wie geprüft wurde
 
-- **100 automatische Angriffe** in [`programm/tests/test_sicherheit.py`](programm/tests/test_sicherheit.py). Am Computer ändern sie nichts.
+- **100 automatische Angriffe** in [`test_sicherheit.py`](programm/tests/test_sicherheit.py). Am Computer ändern sie nichts. Nach jeder Änderung am Code laufen sie von selbst auf einem frischen Windows von GitHub, [hier steht das letzte Ergebnis](https://github.com/Serejiy/darf-ich/actions/workflows/pruefung.yml).
 - **Gegenprobe:** 96-mal wurde der Code absichtlich kaputt gemacht. Die Angriffe haben jedes Mal etwas bemerkt.
+- **Echtes Windows:** Dort rechnet [`test_windows.py`](programm/tests/test_windows.py) den Umschlag mit dem Beispiel aus dem Standard nach, liest Proxy, Programme und Druckdienst und schickt einen leeren Umschlag für ein ausgedachtes Telefon an Apple. Apple antwortet, also stimmen Zertifikat und Weg.
 - **Der ganze Weg eines Tickets:** Bot, ein Nachbau des Zustelldienstes und die App in einem Fenster so groß wie ein Telefon. Den Umschlag öffnete zur Kontrolle eine fremde Bibliothek.
 - **Die fertige `.exe`** im Windows-Emulator Wine: einrichten, Proxy eintragen und entfernen, Druckdienst lesen, Fenster schließen, Tickets verschlüsseln und verschicken.
 - **Bibliotheken:** neun Stück von pypi.org, unverändert und mit Prüfsummen. `pip-audit` fand am 25.12.2026 keine bekannte Lücke.
 
-**Noch nicht geprüft** sind die Zustellung über den echten Dienst von Apple auf ein echtes iPhone und wie gut die KI lebendige Gespräche versteht.
+**Noch nicht geprüft** sind die Zustellung auf ein echtes iPhone und wie gut die KI lebendige Gespräche versteht.
 
 ## Was noch fehlt
 
